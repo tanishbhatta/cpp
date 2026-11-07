@@ -7,7 +7,6 @@
 
 // Then run it. If your number was wrong, don't fix your understanding by reading the code again — find the exact row in your trace table where you diverged from reality, and log that row in your stall file.
 #include <iostream>
-#include <vector>
 
 int puzzle(std::vector<int>& v) {
     int left = 0;
