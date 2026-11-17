@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-bool ispalindrome(string word, int size){ //"level"
+bool ispalindrome(string word, int size){ 
     int pointerL = 0;
     int pointerR = size - 1;
     int test = 0;
