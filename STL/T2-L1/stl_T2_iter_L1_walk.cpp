@@ -15,7 +15,7 @@ int main() {
 
     // Declare the iterators
     std::vector<int>::iterator start = itcast.begin(), after = itcast.end();
-    std::vector<int>::reverse_iterator rstart = itcast.rbegin(), rafter = itcast.rend() - 1;
+    std::vector<int>::reverse_iterator rstart = itcast.rbegin(), rafter = itcast.rend();
 
     // Print the Original Inputted Array
     while (start != after){
@@ -23,27 +23,19 @@ int main() {
         ++start;
     }
 
-    // Reverse the Array using Iterator walk
-    while (rstart < rafter){
-        int temp = *rstart;
-        *rstart = *rafter;
-        *rafter = temp;
-        ++rstart;
-        --rafter;
-    }
-
-    // Declare new iterators for final print
-    std::vector<int>::iterator nstart = itcast.begin(), nafter = itcast.end();
     std::cout << "\n";
-    
-    // Printing Reversed Array
-    while (nstart != nafter){
-        std::cout << *nstart << " ";
-        ++nstart;
+
+    // Printing the vector from backwards 
+    while (rstart != rafter){
+        std::cout << *rstart << " ";
+        ++rstart;
     }
 
-    // Printing the midpoint
-    std::cout << "\n" << *rstart;
+    std::cout << "\n";
+
+    // setting the midpoint
+    int mid = static_cast<int>(itcast.size()) / 2;
+    std::cout << *(itcast.begin() + mid);
 
     return 0;
 }
