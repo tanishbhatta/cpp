@@ -19,10 +19,10 @@ int main() {
     std::cin >> x;
 
     // declaring the iterators to begin the loop
-    std::vector<int>::iterator it = vec.begin(), et = vec.end();
+    std::vector<int>::iterator it = vec.begin();
 
     // looping over the vector in search of x
-    while (it != et){
+    while (it != vec.end()){
         if (*it == x){
             it = vec.erase(it);
             c++;
@@ -33,9 +33,9 @@ int main() {
         std::cout << "EMPTY\n" << c;
     }else{
         // printing out the results
-        std::vector<int>::iterator nit = vec.begin(), net = vec.end();
+        std::vector<int>::iterator nit = vec.begin();
         // the vector (I)
-        while (nit != net){
+        while (nit != vec.end()){
             std::cout << *nit << " "; 
             nit++;
         }
