@@ -2,22 +2,26 @@
 #include <tuple>
 #include <vector>
 
-std::tuple<int, int> getTwoSum(std::vector<int> items, int target){
-    int size = static_cast<int>(items.size());
+std::tuple<int, int> getTwoSum(const std::vector<int>& items, int target){
+    int size = static_cast<int>(items.size()),
+    left = 0,
+    right = size - 1;
     std::tuple<int, int> twoSumInd{};
-    bool targFound{};
 
-    for (int i = 0; i < size; ++i){
-        int rem = target - items[i];
-        for (int j = 1; j < size; ++j){
-            if (i != j && items[j] == rem){
-                twoSumInd = {i+1, j+1};
-                targFound = true;
-                break;
-            }
+    while (left < right){
+        int sum = items[left] + items[right];
+        if (sum == target){
+            twoSumInd = {left+1, right+1};
+            break;
         }
-        if (targFound) break;
+        if (sum > target){
+            right--;
+        }
+        else if (sum < target){
+            left++;
+        }
     }
+    
     return twoSumInd;
 }
 
