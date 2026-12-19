@@ -13,34 +13,24 @@ int main() {
         int roll{}, marks{};
         std::string name{};
         std::cin >> roll >> name >> marks;
-        std::tuple<int, std::string, int> person = {roll, name, marks};
-        attend.push_back(person);
+        attend.push_back({roll, name, marks});
     }
 
     // initializing topper first
-    int topper = std::get<2>(attend[0]);
+    std::tuple<int, std::string, int> high_low_tup { attend[0] };
 
-    // finding topper
     for (int i = 0; i < n; ++i){
-        if (std::get<2>(attend[i]) > topper) topper = std::get<2>(attend[i]);
-    }
-    
-    // processing topper
-    std::vector<std::tuple<int, std::string, int>> finPros{};
-    for (int i = 0; i < n; ++i){
-        if (std::get<2>(attend[i]) == topper){
-            finPros.push_back(attend[i]);
+        if (std::get<2>(attend[i]) >= std::get<2>(high_low_tup)){
+            if (std::get<2>(attend[i]) == std::get<2>(high_low_tup)){
+                if (std::get<0>(attend[i]) < std::get<0>(high_low_tup)){
+                    high_low_tup = attend[i];
+                }
+            }
+            else high_low_tup = attend[i];
         }
     }
 
-    std::tuple<int, std::string, int> finTopper { finPros[0] };
-    if (finPros.size() != 1){
-        for (int i = 0; i < static_cast<int>(finPros.size()); ++i){
-            if (std::get<0>(finPros[i]) < std::get<0>(finTopper)) finTopper = finPros[i];
-        }
-    }
-
-    auto [t_roll, t_name, t_marks] = finTopper;
-    std::cout << t_roll << " " << t_name << " " << t_marks; 
+    auto [t_roll, t_name, t_marks] = high_low_tup;
+    std::cout << t_roll << " " << t_name << " " << t_marks;
     return 0;
 }
