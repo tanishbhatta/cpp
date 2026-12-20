@@ -34,6 +34,12 @@ int main() {
                 count++;
                 left++;
                 right--;
+                while (left < right && getInt[left] == getInt[left-1]){
+                    left++;
+                }
+                while (left < right && getInt[right] == getInt[right+1]){
+                    right--;
+                }
             }
             if (sum > target){
                 right--;
