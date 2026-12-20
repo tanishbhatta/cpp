@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
-#include <tuple>
 #include <array>
 
 int main() {
@@ -21,19 +20,28 @@ int main() {
 
     // declare
     std::vector<std::array<int, 3>> finale{};
-    int a = 0, b = n - 1, count{};
+    int count{};
     
-    while (a < b){
-        int c = -(getInt[a] + getInt[b]);
-        for (int i = 0; i < n; ++i){
-            if (i != a && i != b && getInt[i] == c){
-                finale.push_back({getInt[a], getInt[b], getInt[i]});
+    for (int i = 0; i < n; ++i){
+        if (i != 0 && getInt[i] == getInt[i-1]){
+            continue;
+        }
+        int left = i + 1, right = n - 1, target = -getInt[i];
+        while (left < right){
+            int sum = getInt[left] + getInt[right];
+            if (sum == target){
+                finale.push_back({getInt[i], getInt[left], getInt[right]});
                 count++;
-                break;
+                left++;
+                right--;
+            }
+            if (sum > target){
+                right--;
+            }
+            else if (sum < target){
+                left++;
             }
         }
-        a++;
-        b--;
     }
 
     std::cout << count << "\n";
