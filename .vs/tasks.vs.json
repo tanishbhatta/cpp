@@ -1,0 +1,28 @@
+{
+  "version": "0.2.1",
+  "tasks": [
+    {
+      "taskLabel": "Compile and Run C++",
+      "appliesTo": "*.cpp",
+      "type": "launch",
+      "contextType": "custom",
+      "workingDirectory": "${workspaceRoot}",
+      "command": "cl.exe",
+      "args": [
+        "/EHsc",
+        "/Fe:\"${workspaceRoot}\\out.exe\"",
+        "\"${file}\"",
+        "&&",
+        "start",
+        "\"C++ Output\"",
+        "cmd.exe",
+        "/c",
+        "\"${workspaceRoot}\\out.exe\"",
+        "^&",
+        "echo.",
+        "^&",
+        "pause"
+      ]
+    }
+  ]
+}
