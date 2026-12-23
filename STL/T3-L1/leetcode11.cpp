@@ -14,34 +14,27 @@ int main() {
 
     int left = 0;
     int right = n - 1;
-    std::vector<int> wlVec{};
+    int maxWL {};
 
     while (left < right){
-        int width = right - left;
+        int width = right - left, height{}, wl{};
         if (heights[left] < heights[right]){
-            int height = heights[left];
-            int wl = width * height;
-            wlVec.push_back(wl);
+            height = heights[left];
+            wl = width * height;
             left++;
         }
         else if (heights[left] > heights[right]){
-            int height = heights[right];
-            int wl = width * height;
-            wlVec.push_back(wl);
+            height = heights[right];
+            wl = width * height;
             right--;
         }
         else{
-            int height = heights[right];
-            int wl = width * height;
-            wlVec.push_back(wl);
+            height = heights[right];
+            wl = width * height;
             left++;
             right--;
         }
-    }
-
-    int maxWL { wlVec[0] };
-    for (int i = 0; i < static_cast<int>(wlVec.size()); ++i){
-        if (wlVec[i] > maxWL) maxWL = wlVec[i];
+        if (wl > maxWL) maxWL = wl;
     }
 
     std::cout << maxWL << std::endl;
