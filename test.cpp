@@ -1,13 +1,11 @@
 #include <iostream>
-#include <algorithm>
-#include <array>
+#include <string>
 
 int main() {
-    std::array<int, 3> nums = {2, 3, 1};
-    std::sort(nums.begin(), nums.end());
+    std::string s = "aarushbhat";
+    int size = static_cast<int>(s.size());
+    int betSize = size - 2;
 
-    auto [a, b, c] = nums;
-    std::cout << a << " " << b << " " << c;
-
+    std::cout << s[0] << betSize << s[size-1];
     return 0;
 }
