@@ -12,14 +12,16 @@ int main() {
         nums.push_back(num);
     }
     
-    float maxAvg {};
-    for (int i = 0; i < (n+1)-k; ++i){
-        float sum{};
-        for (int j = 0; j < k; ++j){
-            sum += nums[i+j];
-        }
-        float avg = sum / k;
-        if (avg > maxAvg) maxAvg = avg;
+    float sum{};
+    for (int i = 0; i < k; ++i){
+        sum += nums[i];
+    }
+    float maxAvg = sum / k;
+    
+    for (int i = 1; i <= n - k; ++i){
+        float newSum = sum + nums[i+k-1] - nums[i-1];
+        if (newSum > sum) maxAvg = newSum / k;
+        sum = newSum;
     }
 
     std::cout << maxAvg << std::endl;
