@@ -7,10 +7,10 @@ public:
         int n { static_cast<int>(nums.size()) };
         bool reachesTarget{};
         int len{}, maxLen {n}, i{-1}, sum{};
-        while (i < n){
+        while (i < n - 1){
             if (sum < target){
-                sum += nums[i];
                 i++;
+                sum += nums[i];
                 len++;  
             }
             else{
@@ -18,7 +18,7 @@ public:
                 if (len < maxLen){
                     maxLen = len;
                 }
-                sum -= nums[i-len];
+                sum -= nums[i-2-len];
                 len--;
             }
         }
