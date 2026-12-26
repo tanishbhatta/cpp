@@ -3,14 +3,14 @@ using namespace std;
 
 void solve() {
     string s{};
-    int n{}, k{}, t{}, maxt{};
+    int n{}, k{}, run{}, best{};
     std::cin >> n >> k >> s;
     for (int i = 0; i < n; ++i){
-        if (s[i] == 48) t = 0;
-        else t++;
-        if (t > maxt) maxt = t;
+        if (s[i] == 48) run = 0;
+        else run++;
+        if (run > best) best = run;
     }
-    if (maxt >= k) std::cout << "YES\n";
+    if (best >= k) std::cout << "YES\n";
     else std::cout << "NO\n";
 }
 
