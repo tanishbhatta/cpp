@@ -1,32 +1,26 @@
-#include <iostream>
-#include <vector>
-#include <string>
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    string s{};
+    int n{}, k{}, t{}, maxt{};
+    std::cin >> n >> k >> s;
+    for (int i = 0; i < n; ++i){
+        if (s[i] == 48) t = 0;
+        else t++;
+        if (t > maxt) maxt = t;
+    }
+    if (maxt >= k) std::cout << "YES\n";
+    else std::cout << "NO\n";
+}
 
 int main() {
-    int tot{};
-    std::cin >> tot;
-    std::vector<std::pair<int, int>> powers{};
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-    for (int i = 0; i < tot; ++i){
-        int n{}, k{};
-        for (int i = 0; i < n; ++i){
-            std::string pow{};
-            std::cin >> pow;
-            int hours{};
-            for (char c : pow){
-                if (c == '49') hours++;
-            }
-            powers.push_back({k, hours});
-        }
-    }
-
-    for (int i = 0; i < tot; ++i){
-        for (int j = 0; j < static_cast<int>(powers.size()); ++j){
-            auto [af_k, hrs] = powers[j];
-            if (af_k <= hrs) std::cout << "YES\n";
-            else std::cout << "NO\n";
-        }
-    }
+    int t{};
+    cin >> t;
+    while (t--) solve();
 
     return 0;
 }
