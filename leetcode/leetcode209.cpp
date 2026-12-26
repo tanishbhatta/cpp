@@ -6,7 +6,7 @@ public:
     int minSubArrayLen(int target, vector<int>& nums) {
         int n { static_cast<int>(nums.size()) };
         bool reachesTarget{};
-        int len{}, maxLen {n}, i{}, sum{};
+        int len{}, maxLen {n}, i{-1}, sum{};
         while (i < n){
             if (sum < target){
                 sum += nums[i];
@@ -14,12 +14,15 @@ public:
                 len++;  
             }
             else{
-                if (len < maxLen) maxLen = len;
+                reachesTarget = true;
+                if (len < maxLen){
+                    maxLen = len;
+                }
                 sum -= nums[i-len];
                 len--;
             }
         }
-    
+        if (!reachesTarget) return 0;
         return maxLen;
     }
 };
