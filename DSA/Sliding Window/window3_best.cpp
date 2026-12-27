@@ -16,10 +16,10 @@ int main() {
         len++;
         while (sum >= target){
             sum -= nums[left];
+            if (len < min) min = len;
             left++;
             len--;
         }
-        if (len < min) min = len;
     }
     
     std::cout << min << std::endl;
