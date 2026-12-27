@@ -4,26 +4,22 @@ using namespace std;
 class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
-        int n { static_cast<int>(nums.size()) };
+        int n = static_cast<int>(nums.size()),
+        sum{}, len{}, min{n}, left{};
         bool reachesTarget{};
-        int len{}, maxLen {n}, i{-1}, sum{};
-        while (i < n - 1){
-            if (sum < target){
-                i++;
-                sum += nums[i];
-                len++;  
-            }
-            else{
+        for (int i = 0; i < n; ++i){
+            sum += nums[i];
+            len++;
+            while (sum >= target){
                 reachesTarget = true;
-                if (len < maxLen){
-                    maxLen = len;
-                }
-                sum -= nums[i-2-len];
+                if (len < min) min = len;
+                sum -= nums[left];
                 len--;
+                left++;
             }
         }
         if (!reachesTarget) return 0;
-        return maxLen;
+        return min;
     }
 };
 
