@@ -19,6 +19,12 @@ public:
                 if (sum == -c){
                     vector<int> sol = {c, nums[left], nums[right]};
                     sols.push_back(sol);
+                    while (left < right && nums[right] == nums[right-1]){
+                        right--;
+                    }
+                    while (left < right && nums[left] == nums[left+1]){
+                        left++;
+                    }
                     left++;
                     right--;
                 }
