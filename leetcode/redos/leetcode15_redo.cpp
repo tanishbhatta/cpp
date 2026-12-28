@@ -8,9 +8,6 @@ public:
         sort(nums.begin(), nums.end()); // -4 -1 -1 0 1 2
         vector<vector<int>> sols{};
         for (int i = 0; i < n; ++i){
-            if (i != 0 && sols[i] == sols[i-1]){
-                continue;
-            }
             int c = nums[i],
                 left{i+1},
                 right {n-1};
@@ -46,6 +43,9 @@ int main() {
 
     vector<vector<int>> res = s.threeSum(nums);
     for (int i = 0; i < static_cast<int>(res.size()); ++i){
+        if (i != 0 && res[i] == res[i-1]){
+                continue;
+            }
         for (int j : res[i]){
             cout << j << " ";
         }
