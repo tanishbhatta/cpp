@@ -14,14 +14,14 @@ public:
             while (left < right){
                 int sum = nums[left] + nums[right];
                 if (sum == -c){
-                    vector<int> sol = {nums[left], nums[right], c};
+                    vector<int> sol = {c, nums[left], nums[right]};
                     sols.push_back(sol);
                 }
                 else if (sum > -c){
                     right--;
                 }
                 else{
-                    left--;
+                    left++;
                 }
             }
         }
