@@ -16,6 +16,8 @@ public:
                 if (sum == -c){
                     vector<int> sol = {c, nums[left], nums[right]};
                     sols.push_back(sol);
+                    left++;
+                    right--;
                 }
                 else if (sum > -c){
                     right--;
