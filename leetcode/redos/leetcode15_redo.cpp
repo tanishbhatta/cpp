@@ -8,6 +8,9 @@ public:
         sort(nums.begin(), nums.end()); // -4 -1 -1 0 1 2
         vector<vector<int>> sols{};
         for (int i = 0; i < n; ++i){
+            if (i != 0 && sols[i] == sols[i-1]){
+                continue;
+            }
             int c = nums[i],
                 left{i+1},
                 right {n-1};
