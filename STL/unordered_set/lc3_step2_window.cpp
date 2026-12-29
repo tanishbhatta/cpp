@@ -15,7 +15,7 @@ int main() {
         }
         else{
             int i{};
-            while (s[i] != c){
+            while (chars.count(s[i]) != 0 && s[i] != c){
                 chars.erase(s[i]);
                 i++;
                 len--;
