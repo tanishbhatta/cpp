@@ -8,21 +8,24 @@ int main() {
     std::unordered_set<char> chars{};
     int len{};
 
-    for (int c = 0; c < static_cast<int>(s.length()); ++c){
-        if (chars.count(s[c]) == 0){
-            chars.insert(s[c]);
+    for (int i = 0; i < static_cast<int>(s.length()); ++i){
+        if (chars.count(s[i]) == 0){
+            chars.insert(s[i]);
             len++;
         }
         else{
-            int i {c};
-            while (i >= 0 && chars.count(s[i]) != 0 && s[i] != c){
-                chars.erase(s[i]);
-                i--;
+            int t = 0;
+            while (t != i){
+                chars.erase(s[t]);
+                t++;
                 len--;
             }
+            chars.insert(s[i]);
+            len++;
         }
         std::cout << len << " ";
     }
 
+    std::cout << len;
     return 0;
 }
